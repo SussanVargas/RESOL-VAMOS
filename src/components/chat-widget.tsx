@@ -2,9 +2,18 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Bot, Send, X } from "lucide-react";
+import { Bot, ChevronLeft, ChevronRight, Send, X } from "lucide-react";
 
 type Message = { role: "user" | "assistant"; content: string };
+
+const suggestedQuestions = [
+  "¿Cómo creo una cotización nueva?",
+  "¿Cómo solicito autorización de descuento?",
+  "¿Dónde consulto una orden de producción?",
+  "¿Cómo hago una solicitud de compra?",
+  "¿Cómo solicito transporte?",
+  "¿Qué datos debo enviar para reportar un error?",
+];
 
 function WhatsAppIcon() {
   return <svg className="whatsapp-logo" viewBox="0 0 32 32" aria-hidden="true">
@@ -19,6 +28,7 @@ export function ChatWidget({ whatsappNumber }: { whatsappNumber: string }) {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
+  const suggestionsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const syncHash = () => { if (window.location.hash === "#asistente") setOpen(true); };
@@ -27,9 +37,8 @@ export function ChatWidget({ whatsappNumber }: { whatsappNumber: string }) {
   }, []);
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth" }); }, [messages, loading]);
 
-  async function ask(event: FormEvent) {
-    event.preventDefault();
-    const question = input.trim();
+  async function sendQuestion(questionValue: string) {
+    const question = questionValue.trim();
     if (!question || loading) return;
     const next = [...messages, { role: "user" as const, content: question }];
     setMessages(next); setInput(""); setLoading(true);
@@ -42,20 +51,33 @@ export function ChatWidget({ whatsappNumber }: { whatsappNumber: string }) {
     } finally { setLoading(false); }
   }
 
+  function ask(event: FormEvent) {
+    event.preventDefault();
+    void sendQuestion(input);
+  }
+
+  function moveSuggestions(direction: number) {
+    suggestionsRef.current?.scrollBy({ left: direction * 220, behavior: "smooth" });
+  }
+
   const whatsappText = encodeURIComponent("Hola, necesito ayuda con Odoo. Mi área es: ");
   const cleanNumber = whatsappNumber.replace(/\D/g, "");
   const whatsappHref = `https://wa.me/${cleanNumber}?text=${whatsappText}`;
 
   return <>
     {open && <section className="chat-panel" id="asistente" role="dialog" aria-modal="true" aria-label="Asistente virtual">
-      <header className="chat-header"><div className="chat-agent"><span className="chat-avatar"><Image src="/resol-vamos-adviser.png" alt="Asesora virtual" fill sizes="48px" /></span><div><strong>Asistente RESOL-VAMOS</strong><small><i /> En línea</small></div></div><button type="button" onClick={() => setOpen(false)} aria-label="Cerrar asistente"><X size={20} /></button></header>
+      <header className="chat-header"><div className="chat-agent"><span className="chat-avatar"><Image src="/resol-vamos-bot.png" alt="Asistente virtual RESOL-VAMOS" fill sizes="48px" /></span><div><strong>Asistente RESOL-VAMOS</strong><small><i /> En línea</small></div></div><button type="button" onClick={() => setOpen(false)} aria-label="Cerrar asistente"><X size={20} /></button></header>
       <div className="chat-messages" aria-live="polite">{messages.map((message, index) => <div key={index} className={`chat-message ${message.role}`}>{message.content}</div>)}{loading && <div className="chat-message assistant chat-typing"><span /><span /><span /></div>}<div ref={endRef} /></div>
+      <div className="chat-suggestions" aria-label="Preguntas frecuentes sugeridas">
+        <div className="chat-suggestions-heading"><span>Preguntas frecuentes</span><div><button type="button" onClick={() => moveSuggestions(-1)} aria-label="Ver preguntas anteriores"><ChevronLeft size={16} /></button><button type="button" onClick={() => moveSuggestions(1)} aria-label="Ver más preguntas"><ChevronRight size={16} /></button></div></div>
+        <div className="chat-suggestions-track" ref={suggestionsRef}>{suggestedQuestions.map((question) => <button type="button" key={question} onClick={() => void sendQuestion(question)} disabled={loading}>{question}</button>)}</div>
+      </div>
       <form className="chat-form" onSubmit={ask}><label className="sr-only" htmlFor="chat-question">Escribe tu pregunta</label><textarea id="chat-question" value={input} onChange={(event) => setInput(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); event.currentTarget.form?.requestSubmit(); } }} maxLength={1000} rows={2} placeholder="Escribe tu pregunta sobre Odoo..." /><button type="submit" disabled={loading || !input.trim()} aria-label="Enviar pregunta"><Send size={19} /></button></form>
       <p className="chat-note"><Bot size={13} /> Responde con la guía interna. No compartas datos sensibles.</p>
     </section>}
     <div className="floating-actions">
       <a className={`floating-whatsapp${cleanNumber ? "" : " unconfigured"}`} href={whatsappHref} target="_blank" rel="noreferrer" aria-label="Consultar por WhatsApp" title={cleanNumber ? "Consultar por WhatsApp" : "WhatsApp pendiente de configurar"}><WhatsAppIcon /></a>
-      <button className="floating-chat" type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-controls="asistente"><span className="floating-agent"><Image src="/resol-vamos-adviser.png" alt="" fill sizes="58px" /></span><span><strong>¿Necesitas ayuda?</strong><small>Pregúntale al asistente</small></span></button>
+      <button className="floating-chat" type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-controls="asistente"><span className="floating-agent"><Image src="/resol-vamos-bot.png" alt="" fill sizes="58px" /></span><span><strong>¿Necesitas ayuda?</strong><small>Pregúntale al asistente</small></span></button>
     </div>
   </>;
 }
