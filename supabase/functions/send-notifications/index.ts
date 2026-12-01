@@ -45,7 +45,7 @@ async function sendEmail(item: Notification, accessToken: string) {
         subject: `Nuevo caso ERP #${number} · ${item.area_name}`,
         body: {
           contentType: "Text",
-          content: `Hola,\n\nSe registró una nueva solicitud del área ${item.area_name}.\n\nCaso: #${number}\nAsunto: ${item.case_subject}\n\nRevísala y actualiza su estado aquí:\n${appUrl}/casos/${item.case_id}\n\nMesa de ayuda ERP · Cimbrados`,
+          content: `Hola,\n\nSe registró una nueva solicitud del área ${item.area_name}.\n\nCaso: #${number}\nAsunto: ${item.case_subject}\n\nRevísala y actualiza su estado aquí:\n${appUrl}/casos/${item.case_id}\n\nRESOL-VAMOS · Mesa de ayuda ERP`,
         },
         toRecipients: [{ emailAddress: { address: item.recipient_email } }],
       },

@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { ArrowRight, LockKeyhole, ShieldCheck } from "lucide-react";
+import { Brand } from "@/components/brand";
 import { login } from "@/app/actions";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
@@ -11,18 +11,18 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const { error } = await searchParams;
   return <main className="login-shell">
     <section className="login-story">
-      <div className="login-brand"><span className="brand-mark">C</span><span>Cimbrados</span></div>
+      <div className="login-brand"><Brand light /></div>
       <div className="login-story-content">
         <div className="eyebrow light">MESA DE AYUDA · ERP</div>
         <h1>Las soluciones empiezan con una conversación clara.</h1>
         <p>Reporta lo que sucede, llega a la persona indicada y sigue cada solicitud en un solo lugar.</p>
         <div className="story-line"><span className="story-dot" /> Tu equipo, siempre conectado</div>
       </div>
-      <div className="story-footer">Experiencia, excelencia y seguridad.</div>
+      <div className="story-footer">RESOL-VAMOS · Mesa de ayuda ERP</div>
     </section>
     <section className="login-form-panel">
       <div className="login-form-wrap">
-        <div className="mobile-logo"><Image src="/cimbrados-logo.jpg" alt="Cimbrados" width={230} height={70} style={{ width: "auto", height: "auto", maxWidth: "100%" }} priority /></div>
+        <div className="mobile-logo"><Brand /></div>
         <div className="login-icon"><LockKeyhole size={25} strokeWidth={1.8} /></div>
         <div className="eyebrow">BIENVENIDO DE NUEVO</div>
         <h2>Ingresa a tu espacio</h2>

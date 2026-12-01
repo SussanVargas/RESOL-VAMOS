@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ResolVamos · Mesa de ayuda ERP",
-  description: "Solicitudes y soporte interno del ERP de Cimbrados.",
+  title: "RESOL-VAMOS · Mesa de ayuda ERP",
+  description: "Envía una solicitud de ayuda y recibe atención del responsable de tu área.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

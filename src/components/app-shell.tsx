@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { ClipboardList, LayoutDashboard, LogOut, Settings2, House } from "lucide-react";
 import { logout } from "@/app/actions";
+import { Brand } from "@/components/brand";
 import type { Profile } from "@/lib/types";
 
 export function AppShell({ profile, children }: { profile: Profile; children: React.ReactNode }) {
   const initials = (profile.full_name || profile.email).split(/[\s@]+/).slice(0, 2).map((s) => s[0]?.toUpperCase()).join("");
   return <div className="app-shell">
     <aside className="sidebar">
-      <Link href="/lider" className="sidebar-brand"><span className="brand-mark">C</span><span className="brand-text">Cimbrados<small>MESA DE AYUDA</small></span></Link>
+      <Link href="/lider" className="sidebar-brand" aria-label="RESOL-VAMOS, inicio de líderes"><Brand light /></Link>
       <nav className="sidebar-nav" aria-label="Principal">
         <span className="nav-caption">ESPACIO DE RESPONSABLES</span>
         <Link href="/lider" className="nav-link"><LayoutDashboard size={19} /> Resumen</Link>
@@ -17,7 +18,7 @@ export function AppShell({ profile, children }: { profile: Profile; children: Re
       </nav>
       <div className="sidebar-bottom"><div className="sidebar-avatar">{initials || "U"}</div><div className="sidebar-user"><strong>{profile.full_name || profile.email.split("@")[0]}</strong><small>{profile.role === "admin" ? "Administrador" : "Líder de área"}</small></div><form action={logout}><button type="submit" className="icon-button" title="Cerrar sesión" aria-label="Cerrar sesión"><LogOut size={18} /></button></form></div>
     </aside>
-    <div className="main-column"><header className="topbar"><div className="mobile-brand"><span className="brand-mark">C</span><strong>Cimbrados</strong></div><span className="topbar-label">Centro de soporte ERP</span><div className="topbar-user"><span className="online-dot" /> {profile.email}</div></header><main className="main-content">{children}</main>
+    <div className="main-column"><header className="topbar"><div className="mobile-brand"><Brand compact /></div><span className="topbar-label">RESOL-VAMOS · Centro de soporte ERP</span><div className="topbar-user"><span className="online-dot" /> {profile.email}</div></header><main className="main-content">{children}</main>
       <nav className="mobile-nav" aria-label="Navegación móvil"><Link href="/lider"><LayoutDashboard size={20} /><span>Inicio</span></Link><Link href="/casos"><ClipboardList size={20} /><span>Casos</span></Link><Link href="/"><House size={20} /><span>Portal</span></Link>{profile.role === "admin" && <Link href="/admin"><Settings2 size={20} /><span>Ajustes</span></Link>}<form action={logout}><button type="submit"><LogOut size={20} /><span>Salir</span></button></form></nav>
     </div>
   </div>;
