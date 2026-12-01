@@ -47,7 +47,7 @@ export function ChatWidget({ whatsappNumber }: { whatsappNumber: string }) {
   const whatsappHref = `https://wa.me/${cleanNumber}?text=${whatsappText}`;
 
   return <>
-    {open && <section className="chat-panel" id="asistente" aria-label="Asistente virtual">
+    {open && <section className="chat-panel" id="asistente" role="dialog" aria-modal="true" aria-label="Asistente virtual">
       <header className="chat-header"><div className="chat-agent"><span className="chat-avatar"><Image src="/resol-vamos-adviser.png" alt="Asesora virtual" fill sizes="48px" /></span><div><strong>Asistente RESOL-VAMOS</strong><small><i /> En línea</small></div></div><button type="button" onClick={() => setOpen(false)} aria-label="Cerrar asistente"><X size={20} /></button></header>
       <div className="chat-messages" aria-live="polite">{messages.map((message, index) => <div key={index} className={`chat-message ${message.role}`}>{message.content}</div>)}{loading && <div className="chat-message assistant chat-typing"><span /><span /><span /></div>}<div ref={endRef} /></div>
       <form className="chat-form" onSubmit={ask}><label className="sr-only" htmlFor="chat-question">Escribe tu pregunta</label><textarea id="chat-question" value={input} onChange={(event) => setInput(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); event.currentTarget.form?.requestSubmit(); } }} maxLength={1000} rows={2} placeholder="Escribe tu pregunta sobre Odoo..." /><button type="submit" disabled={loading || !input.trim()} aria-label="Enviar pregunta"><Send size={19} /></button></form>
