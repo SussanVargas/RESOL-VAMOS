@@ -2,9 +2,16 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Bot, MessageCircle, Send, X } from "lucide-react";
+import { Bot, Send, X } from "lucide-react";
 
 type Message = { role: "user" | "assistant"; content: string };
+
+function WhatsAppIcon() {
+  return <svg className="whatsapp-logo" viewBox="0 0 32 32" aria-hidden="true">
+    <path fill="currentColor" d="M16 2.4A13.2 13.2 0 0 0 4.65 22.33L2.4 29.6l7.47-2.18A13.2 13.2 0 1 0 16 2.4Zm0 23.96c-2.1 0-4.04-.61-5.68-1.67l-.41-.25-4.43 1.3 1.33-4.31-.27-.43A10.75 10.75 0 1 1 16 26.36Z" />
+    <path fill="currentColor" d="M22.05 18.4c-.33-.16-1.94-.96-2.24-1.07-.3-.11-.52-.16-.74.16-.22.33-.85 1.07-1.04 1.29-.19.22-.38.25-.71.08-.33-.16-1.38-.51-2.63-1.62a9.86 9.86 0 0 1-1.82-2.27c-.19-.33-.02-.5.14-.66.15-.15.33-.38.49-.57.16-.19.22-.33.33-.55.11-.22.05-.41-.03-.57-.08-.16-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.41-.3.33-1.15 1.12-1.15 2.74 0 1.62 1.18 3.18 1.34 3.4.16.22 2.32 3.55 5.62 4.98.79.34 1.4.54 1.88.69.79.25 1.5.22 2.07.13.63-.09 1.94-.79 2.21-1.56.27-.77.27-1.43.19-1.56-.08-.14-.3-.22-.63-.38Z" />
+  </svg>;
+}
 
 export function ChatWidget({ whatsappNumber }: { whatsappNumber: string }) {
   const [open, setOpen] = useState(false);
@@ -47,7 +54,7 @@ export function ChatWidget({ whatsappNumber }: { whatsappNumber: string }) {
       <p className="chat-note"><Bot size={13} /> Responde con la guía interna. No compartas datos sensibles.</p>
     </section>}
     <div className="floating-actions">
-      <a className={`floating-whatsapp${cleanNumber ? "" : " unconfigured"}`} href={whatsappHref} target="_blank" rel="noreferrer" aria-label="Consultar por WhatsApp" title={cleanNumber ? "Consultar por WhatsApp" : "WhatsApp pendiente de configurar"}><MessageCircle size={25} fill="currentColor" /></a>
+      <a className={`floating-whatsapp${cleanNumber ? "" : " unconfigured"}`} href={whatsappHref} target="_blank" rel="noreferrer" aria-label="Consultar por WhatsApp" title={cleanNumber ? "Consultar por WhatsApp" : "WhatsApp pendiente de configurar"}><WhatsAppIcon /></a>
       <button className="floating-chat" type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-controls="asistente"><span className="floating-agent"><Image src="/resol-vamos-adviser.png" alt="" fill sizes="58px" /></span><span><strong>¿Necesitas ayuda?</strong><small>Pregúntale al asistente</small></span></button>
     </div>
   </>;
